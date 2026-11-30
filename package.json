@@ -1,0 +1,25 @@
+{
+  "name": "floradesk",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/anas-boutbagha/FloraDesk_Gestion_de_Pepiniere_et_Meteo_Agricole#readme",
+  "bugs": {
+    "url": "https://github.com/anas-boutbagha/FloraDesk_Gestion_de_Pepiniere_et_Meteo_Agricole/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anas-boutbagha/FloraDesk_Gestion_de_Pepiniere_et_Meteo_Agricole.git"
+  },
+  "license": "ISC",
+  "author": "anas_boutbagh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
