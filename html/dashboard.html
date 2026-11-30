@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FloraDesk_Gestion de pépinière</title>
+  <link href="../css/TW_output.css" rel="stylesheet">
+  <script type="module" src="../script/main.js"></script>
+</head>
+
+<body>
+  <marquee direction="right">bla bla bla </marquee>
+  <!-- <header class="topbar flex flex-2 ">
+    <h1 class="text-3xl w-1/2">FloraDesk</h1>
+    <nav class=" flex flex-col md:flex-row md:flex-between ">
+      <a href="./page.html">Dashboard</a>
+      <a href="./meteo.html">METEO</a>
+    </nav>
+  </header> -->
+<header
+  class="flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-4 dark:border-gray-700 dark:bg-gray-900"
+>
+  <div class="flex flex-2 items-center gap-4 justify-between">
+    <h1 class="text-lg font-semibold text-gray-900 dark:text-white">FloraDesk</h1>
+    <nav class="menu flex flex-col hidden md:flex-row md:flex-between md:flex">
+      <a href="./page.html">Dashboard</a>
+      <a href="./meteo.html">METEO</a>
+    </nav>
+    <button
+      type="button"
+      aria-expanded="false"
+      class="rounded-md p-2 text-gray-600 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden dark:text-gray-300 dark:hover:bg-gray-800 dark:focus-visible:ring-gray-50 md:hidden"
+    >
+      <span class="sr-only">Toggle menu</span>
+
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+</header>
+  <main>
+    <section class="kpis" aria_labelledby="kpi_title">
+      <h2 id="kpi_title" class="sr_only">Indicateurs clés</h2>
+      <article>
+        <p class="kpi_label">Références</p>
+        <p id="kpi_refs" class="kpi_value">0</p>
+      </article>
+      <article>
+        <p class="kpi_label">Unités en stock</p>
+        <p id="kpi_qty" class="kpi_value">0</p>
+      </article>
+      <article>
+        <p class="kpi_label">Valeur du stock</p>
+        <p id="kpi_value" class="kpi_value">0 DH</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <section id="inventaire" aria_labelledby="inv_title">
+        <h2 id="inv_title">Inventaire</h2>
+
+        <div class="toolbar">
+          <div>
+            <label for="search">Rechercher</label>
+            <input id="search" type="search" placeholder="Nom commun ou scientifique">
+          </div>
+          <div>
+            <label for="filter">Catégorie</label>
+            <select id="filter">
+              <option value="">Toutes</option>
+              <option>Plante d'intérieur</option>
+              <option>Aromatique</option>
+              <option>Arbre fruitier</option>
+              <option>Succulente</option>
+              <option>Ornementale</option>
+            </select>
+          </div>
+          <div>
+            <label for="sort">Trier par</label>
+            <select id="sort">
+              <option value="name_asc">Nom (A_Z)</option>
+              <option value="name_desc">Nom (Z_A)</option>
+              <option value="price_asc">Prix croissant</option>
+              <option value="price_desc">Prix décroissant</option>
+              <option value="qty_asc">Stock croissant</option>
+              <option value="qty_desc">Stock décroissant</option>
+            </select>
+          </div>
+        </div>
+        <p id="status" aria_live="polite">inventaire</p>
+        <div id="grid" class="grid">
+
+        </div>
+      </section>
+
+      <aside aria_labelledby="form_title">
+        <h2 id="form_title"></h2>
+        <form id="plant_form" novalidate>
+          <input type="hidden" id="plant_id">
+
+          <div class="field">
+            <label for="f_name">Nom</label>
+            <input id="f_name" name="name" aria_describedby="err_name" required>
+            <p class="error" id="err_name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f_sci">Nom scientifique</label>
+            <input id="f_sci" name="scientificName" aria_describedby="err_sci">
+            <p class="error" id="err_sci" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f_cat">Catégorie</label>
+            <select id="f_cat" name="category" aria_describedby="err_cat" required>
+              <option value="">Choisir…</option>
+              <option>Plante d'intérieur</option>
+              <option>Aromatique</option>
+              <option>Arbre fruitier</option>
+              <option>Succulente</option>
+              <option>Ornementale</option>
+            </select>
+            <p class="error" id="err_cat" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f_exp">Exposition</label>
+            <select id="f_exp" name="exposure" aria_describedby="err_exp" required>
+              <option value="">Choisir…</option>
+              <option>Soleil</option>
+              <option>Mi_ombre</option>
+              <option>Ombre</option>
+            </select>
+            <p class="error" id="err_exp" role="alert"></p>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f_qty">Quantité</label>
+              <input id="f_qty" name="quantity" inputmode="numeric" aria_describedby="err_qty" required>
+              <p class="error" id="err_qty" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f_price">Prix (DH)</label>
+              <input id="f_price" name="price" inputmode="decimal" aria_describedby="err_price" required>
+              <p class="error" id="err_price" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f_img">URL de l'image (optionnel)</label>
+            <input id="f_img" name="image" aria_describedby="err_img">
+            <p class="error" id="err_img" role="alert"></p>
+          </div>
+
+          <button type="submit" id="submit_btn">Ajouter la plante</button>
+          <button type="button" id="cancel_btn" class="ghost" hidden>Annuler la modification</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="confirm_dialog" aria_labelledby="confirm_title">
+    <h2 id="confirm_title">Supprimer cette plante ?</h2>
+    <p id="confirm_text"></p>
+    <div class="dialog_actions">
+      <button id="confirm_cancel" class="ghost" type="button">Annuler</button>
+      <button id="confirm_ok" class="danger" type="button">Supprimer</button>
+    </div>
+  </dialog>
+
+  <footer></footer>
+
+</body>
+
+</html>
