@@ -24,5 +24,8 @@
     "json-server": "^1.0.0-beta.15",
     "tailwindcss": "^4.3.5"
   },
-  "keywords": []
+  "keywords": [],
+  "devDependencies": {
+    "daisyui": "^5.8.3"
+  }
 }
