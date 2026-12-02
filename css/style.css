@@ -1,1 +1,26 @@
 @import "tailwindcss";
+@import "daisyui";
+.simple-link {
+    font-size: medium;
+}
+
+.simple-link:hover {
+    color: #d5b00b;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+#plant_search:focus,
+#plant_search:focus-visible {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.nav {
+    position: fixed;
+    right: 2px;
+    top: 80px;
+    width: min(50%, 300px);
+    background: rgba(0, 0, 0, 0.8);
+}
