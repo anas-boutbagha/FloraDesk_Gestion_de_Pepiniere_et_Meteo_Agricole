@@ -4,7 +4,7 @@ export function affichageDesKPI(data_array) {
     let unitsTarget = document.querySelector('.units')
     let priceTarget = document.querySelector('.valeur')
     let familyTarget = document.querySelector('.family')
-    referenceTarget.innerHTML = calculeReference(data_array) + ' Type'
+    referenceTarget.innerHTML = calculeReference(data_array) + ' Plant'
     unitsTarget.textContent = calculeUnits(data_array) + ' Unit'
     priceTarget.textContent = calculeValleur(data_array) + ' MAD'
     familyTarget.textContent = calculeFamily(data_array) + ' famille'
@@ -88,7 +88,7 @@ function affichageDesPlantQuiSontPasEnStock(data_array) {
       <path d="M12 17.0195V17" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
     </div>
-            `
+    `
         }
     }
 
@@ -105,7 +105,8 @@ export function affichageDesCartes(data_array, data_target) {
         let pltExposition = p.exposition
         let pltWatering = p.watering
         let pltPrice = p.price
-        let [spanClass, spanText] = stockSpan(p.quantity)
+        let pltQuantity = p.quantity
+        let [spanClass, spanText] = stockSpan(pltQuantity)
 
         let templ = `
         <article data-id="${pltId}"
@@ -142,14 +143,15 @@ export function affichageDesCartes(data_array, data_target) {
         </ul>
 
         <div class="mt-auto flex items-center justify-between border-t border-brand-line pt-3">
-          <p class="text-xl font-bold tabular-nums border-b-2 border-[#825F87] rounded-b-lg">Price: <br>${pltPrice} MAD</p>
+          <p class="text-xl font-bold tabular-nums border-b-2 border-[#825F87] rounded-b-lg">Price: ${pltPrice} MAD</p>
           <span class="rounded-full px-2.5 py-1 text-xs font-semibold  ${spanClass}">
             ${spanText}
           </span>
         </div>
       </div>
-      <div class="w-full flex justify-end">
-            <button class=" modifBtn mr-2.5 mb-1 btn btn-success sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl text-[#825F87] bg-[#f5eff6] border-2 border-[#825F87]">modifier</button>
+      <div class="w-full flex justify-between">
+          <button class=" modifBtn ml-2.5 mb-2 btn btn-secondary md:btn-xs xl:btn-md text-[#825F87] bg-[#f5eff6] border-2 border-[#825F87]">Modifier</button>
+          <button class=" delBtn mr-2.5 mb-2 btn btn-secondary md:btn-xs xl:btn-md text-[#825F87] bg-[#f5eff6] border-2 border-[#825F87]">Surprime</button>
       </div>
     </article>
         `
