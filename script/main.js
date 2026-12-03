@@ -1,7 +1,11 @@
+// forcing the page rendering strictly in light mode
+document.documentElement.setAttribute('data-theme', 'light');
+
 // importation des fonction au main
 import { dataRetreaving } from "../script/api.js";
 import { bergerMenu , affichageDesCartes } from "../script/affichage.js";
 import { toolBare } from "../script/toolbar.js"
+
 // declaration des variables globales et les constentes
 let data = await dataRetreaving() //data tab
 

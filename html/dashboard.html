@@ -38,7 +38,7 @@
       <div class="menu_div flex flex-col ">
         <div class="flex justify-center">
           <button type="button" aria-expanded="false"
-            class="brgr_menu rounded-md p-2 text-[#825F87] transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden dark:text-gray-300 dark:hover:bg-gray-800 dark:focus-visible:ring-gray-50 md:hidden">
+            class="brgr_menu rounded-md p-2 text-[#825F87] transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden md:hidden">
             <span class="sr-only">Toggle menu</span>
 
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="open size-5" fill="none"
@@ -69,6 +69,23 @@
       </li>
     </ul>
   </header>
+  <div aria_labelledby="form_title" class="p-1 ml-1 md:ml-36 lg:ml-136 border-2 border-[#2e2e2b] bg-[#2e2e2b] rounded-2xl absolute w-md h-auto top-36 self-center ">
+    <h2 id="form_title" class="text-center mb-0.5 font-bold text-[#825F87] text-[20px]">Adding a plant</h2>
+    <form action="">
+      <div class="flex gap-1 justify-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante nom :</legend>
+          <input type="text" class="input text-center" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante scientifique nom :</legend>
+          <input type="text" class="input text-center" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+      </div>
+    </form>
+  </div>
   <div class="nav hidden md:hidden bg-[#f5eff6] w-36 mt-1 border-2 border-[#2e2e2b] rounded-2xl ">
     <ul class="space-y-1 relative p-1.5">
       <li>
@@ -199,7 +216,7 @@
       <div class="filters_bar flex flex-col gap-x-2 ">
         <div class="flex justify-center">
           <label class="flex input h-12 w-full max-w-md rounded-full bg-white shadow-sm">
-            <svg class="size-5 shrink-0 text-brand mt-1.5 ml-1.5 mr-1" xmlns="http://www.w3.org/2000/svg"
+            <svg class="size-5 shrink-0 text-brand mt-0.5 ml-1.5 mr-1" xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24" aria-hidden="true">
               <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" fill="none" stroke="currentColor">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -242,70 +259,13 @@
     <section class="mt-6 m-1 h-auto md:m-3 bg-[#f5eff6] border-2 border-[#e4d6e7] rounded-lg p-1.5">
       <p id="status" aria_live="polite" class="mb-8 text-center text-xl font-bold text-brand text-[#825F87]">Inventaire
       </p>
-      <div id="grid" class="dataTarg grid max-h-200 sm:max-h-300 grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 scrollbar-none overflow-auto">
+      <div id="grid"
+        class="dataTarg grid max-h-200 sm:max-h-300 grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 scrollbar-none overflow-auto">
         <!-- la place reserver aux cards -->
       </div>
     </section>
   </main>
-  <dialog aria_labelledby="form_title">
-    <h2 id="form_title"></h2>
-    <form id="plant_form" novalidate>
-      <input type="hidden" id="plant_id">
 
-      <div class="field">
-        <label for="f_name">Nom</label>
-        <input id="f_name" name="name" aria_describedby="err_name" required>
-        <p class="error" id="err_name" role="alert"></p>
-      </div>
-      <div class="field">
-        <label for="f_sci">Nom scientifique</label>
-        <input id="f_sci" name="scientificName" aria_describedby="err_sci">
-        <p class="error" id="err_sci" role="alert"></p>
-      </div>
-      <div class="field">
-        <label for="f_cat">Catégorie</label>
-        <select id="f_cat" name="category" aria_describedby="err_cat" required>
-          <option value="">Choisir…</option>
-          <option>Plante d'intérieur</option>
-          <option>Aromatique</option>
-          <option>Arbre fruitier</option>
-          <option>Succulente</option>
-          <option>Ornementale</option>
-        </select>
-        <p class="error" id="err_cat" role="alert"></p>
-      </div>
-      <div class="field">
-        <label for="f_exp">Exposition</label>
-        <select id="f_exp" name="exposure" aria_describedby="err_exp" required>
-          <option value="">Choisir…</option>
-          <option>Soleil</option>
-          <option>Mi_ombre</option>
-          <option>Ombre</option>
-        </select>
-        <p class="error" id="err_exp" role="alert"></p>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label for="f_qty">Quantité</label>
-          <input id="f_qty" name="quantity" inputmode="numeric" aria_describedby="err_qty" required>
-          <p class="error" id="err_qty" role="alert"></p>
-        </div>
-        <div class="field">
-          <label for="f_price">Prix (DH)</label>
-          <input id="f_price" name="price" inputmode="decimal" aria_describedby="err_price" required>
-          <p class="error" id="err_price" role="alert"></p>
-        </div>
-      </div>
-      <div class="field">
-        <label for="f_img">URL de l'image (optionnel)</label>
-        <input id="f_img" name="image" aria_describedby="err_img">
-        <p class="error" id="err_img" role="alert"></p>
-      </div>
-
-      <button type="submit" id="submit_btn">Ajouter la plante</button>
-      <button type="button" id="cancel_btn" class="ghost" hidden>Annuler la modification</button>
-    </form>
-  </dialog>
   <footer></footer>
 
 </body>
