@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FloraDesk_Gestion de pépinière</title>
+  <link href="../css/TW_output.css" rel="stylesheet">
+  <script type="module" src="../script/main.js"></script>
+</head>
+
+<body>
+  <marquee direction="right" class=" text-[#2e2e2b] ">
+    <div class="marquee flex">
+      <!-- les elements qui sont presque o totalement terminer -->
+    </div>
+  </marquee>
+  <header class="flex items-center justify-between gap-4 border-b border-[#2e2e2b] bg-[#2e2e2b] px-6 py-4 ">
+    <div class="flex flex-2 items-center gap-4 justify-between">
+      <div class="logo_section md:flex">
+        <div class="flex gap-1 ">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#2e2e2b"
+            style="width:20%;height:auto;max-width:48px;" role="img" aria-label="FloraDesk">
+            <defs>
+              <linearGradient id="fd-purp-icon" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#825F87" />
+                <stop offset="1" stop-color="#825F87" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#fd-purp-icon)" />
+            <path fill="#fff" d="M31 38 C20 38 14 31 14 21 C25 21 31 27 31 38 Z" />
+            <path fill="#fff" d="M33 31 C33 20 39 13 51 13 C51 24 44 31 33 31 Z" />
+            <path d="M32 50 V28 M21 52 H43" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="#d5b00b" />
+          </svg>
+          <h1 class="text-lg font-semibold text-[#825F87] border-[#d5b00b]">FloraDesk</h1>
+        </div>
+      </div>
+      <div class="menu_div flex flex-col ">
+        <div class="flex justify-center">
+          <button type="button" aria-expanded="false"
+            class="brgr_menu rounded-md p-2 text-[#825F87] transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:hidden md:hidden">
+            <span class="sr-only">Toggle menu</span>
+
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="open size-5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="close hidden size-5"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <ul class="hidden space-y-1 relative p-1.5 md:flex">
+      <li>
+        <a href="http://127.0.0.1:5500/html/dashboard.html"
+          class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="http://127.0.0.1:5500/html/meteo.html"
+          class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
+          Meteo
+        </a>
+      </li>
+    </ul>
+  </header>
+  <div aria_labelledby="form_title" class="p-1 ml-1 md:ml-36 lg:ml-136 border-2 border-[#2e2e2b] bg-[#2e2e2b] rounded-2xl absolute w-md h-auto top-36 self-center ">
+    <h2 id="form_title" class="text-center mb-0.5 font-bold text-[#825F87] text-[20px]">Adding a plant</h2>
+    <form action="">
+      <div class="flex gap-1 justify-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante nom :</legend>
+          <input type="text" class="input text-center" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante scientifique nom :</legend>
+          <input type="text" class="input text-center" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+      </div>
+    </form>
+  </div>
+  <div class="nav hidden md:hidden bg-[#f5eff6] w-36 mt-1 border-2 border-[#2e2e2b] rounded-2xl ">
+    <ul class="space-y-1 relative p-1.5">
+      <li>
+        <a href="http://127.0.0.1:5500/html/dashboard.html"
+          class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="http://127.0.0.1:5500/html/meteo.html"
+          class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
+          Meteo
+        </a>
+      </li>
+    </ul>
+  </div>
+  <main>
+    <section class="kpis m-1 md:m-3 mt-4 bg-[#f5eff6] border-2 border-[#e4d6e7] rounded-lg" aria_labelledby="kpi_title">
+      <h2 id="kpi_title" class="sr_only mb-8 text-center text-3xl font-bold text-brand text-[#825F87]">Indicateurs clés:
+      </h2>
+      <div class="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-0 mt-2">
+        <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
+          <span class="rounded-full p-3 bg-[#f0e6f2] text-[#825F87]">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor"
+              height="35px" width="35px" version="1.1" id="Layer_1" viewBox="0 0 502.4 502.4" xml:space="preserve">
+              <g>
+                <g>
+                  <path
+                    d="M403.733,284.8c-4.267-5.333-10.667-8.533-17.066-8.533H272.533V22.4c0-11.733-9.6-21.333-21.333-21.333    c-11.733,0-21.333,9.6-21.333,21.333v253.867H115.733c-7.467,0-12.8,3.2-17.067,8.533c-3.2,5.333-5.333,11.733-3.2,18.133    l52.267,184.533C150.933,496,158.4,502.4,168,502.4h166.4c9.6,0,18.133-6.4,21.333-14.933l51.2-184.533    C409.066,296.533,408,290.133,403.733,284.8z M319.467,460.8H184l-40.533-142.933H360L319.467,460.8z" />
+                </g>
+              </g>
+              <g>
+                <g>
+                  <path
+                    d="M480.533,0C377.066,0,292.8,84.267,292.8,186.667c0,11.733,9.6,21.333,21.333,21.333    c103.467,0,187.733-83.2,187.733-186.667C501.867,9.6,492.267,0,480.533,0z M336.533,165.333    c9.6-61.867,59.733-110.933,121.6-120.533C448.533,106.667,399.467,155.733,336.533,165.333z" />
+                </g>
+              </g>
+              <g>
+                <g>
+                  <path
+                    d="M21.867,0C10.133,0,0.533,9.6,0.533,21.333C0.533,124.8,84.8,208,188.267,208c11.733,0,21.333-8.533,21.333-21.333    c0-1.067,0-2.133,0-3.2C207.467,82.133,124.267,0,21.867,0z M44.267,44.8c61.867,9.6,112,58.667,121.6,120.533    C102.933,155.733,53.867,106.667,44.267,44.8z" />
+                </g>
+              </g>
+            </svg>
+          </span>
+
+          <div>
+            <p class="text-2xl font-medium text-gray-900 refer">0</p>
+
+            <p class="text-sm text-[#825F87] font-bold">Références</p>
+          </div>
+        </article>
+        <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
+          <span class="rounded-full p-3 bg-[#f0e6f2] text-[#825F87]">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor"
+              height="35px" width="35px" version="1.1" id="Layer_1" viewBox="0 0 502.4 502.4" xml:space="preserve">
+              <g>
+                <g>
+                  <path
+                    d="M403.733,284.8c-4.267-5.333-10.667-8.533-17.066-8.533H272.533V22.4c0-11.733-9.6-21.333-21.333-21.333    c-11.733,0-21.333,9.6-21.333,21.333v253.867H115.733c-7.467,0-12.8,3.2-17.067,8.533c-3.2,5.333-5.333,11.733-3.2,18.133    l52.267,184.533C150.933,496,158.4,502.4,168,502.4h166.4c9.6,0,18.133-6.4,21.333-14.933l51.2-184.533    C409.066,296.533,408,290.133,403.733,284.8z M319.467,460.8H184l-40.533-142.933H360L319.467,460.8z" />
+                </g>
+              </g>
+              <g>
+                <g>
+                  <path
+                    d="M480.533,0C377.066,0,292.8,84.267,292.8,186.667c0,11.733,9.6,21.333,21.333,21.333    c103.467,0,187.733-83.2,187.733-186.667C501.867,9.6,492.267,0,480.533,0z M336.533,165.333    c9.6-61.867,59.733-110.933,121.6-120.533C448.533,106.667,399.467,155.733,336.533,165.333z" />
+                </g>
+              </g>
+              <g>
+                <g>
+                  <path
+                    d="M21.867,0C10.133,0,0.533,9.6,0.533,21.333C0.533,124.8,84.8,208,188.267,208c11.733,0,21.333-8.533,21.333-21.333    c0-1.067,0-2.133,0-3.2C207.467,82.133,124.267,0,21.867,0z M44.267,44.8c61.867,9.6,112,58.667,121.6,120.533    C102.933,155.733,53.867,106.667,44.267,44.8z" />
+                </g>
+              </g>
+            </svg>
+          </span>
+
+          <div>
+            <p class="text-2xl font-medium text-gray-900 family">0</p>
+
+            <p class="text-sm text-[#825F87] font-bold">Familles des plante</p>
+          </div>
+        </article>
+        <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
+          <span class="rounded-full p-3 bg-[#f0e6f2] text-[#825F87]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon " height="35" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              style="vertical-align: middle;fill:currentColor;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024">
+              <path
+                d="M477.696 35.669333a160 160 0 0 1 68.608 0c25.642667 5.632 49.066667 19.712 82.986667 40.064l4.522666 2.730667 221.866667 133.12 4.309333 2.56c32.128 19.242667 54.314667 32.554667 70.826667 51.328 14.592 16.597333 25.557333 35.968 32.256 57.002667 7.637333 23.808 7.594667 49.706667 7.594667 87.125333V614.4c0 37.461333 0 63.36-7.594667 87.168a160 160 0 0 1-32.256 57.002667c-16.512 18.773333-38.698667 32.085333-70.826667 51.328l-4.266666 2.56-221.866667 133.12-4.565333 2.730666c-33.92 20.352-57.344 34.432-82.986667 40.106667a160 160 0 0 1-68.608 0c-25.642667-5.674667-49.066667-19.712-82.986667-40.106667l-4.522666-2.730666-221.866667-133.12-4.266667-2.56c-32.170667-19.242667-54.357333-32.554667-70.869333-51.328a160 160 0 0 1-32.256-57.002667c-7.637333-23.808-7.594667-49.706667-7.594667-87.168V409.642667c0-37.461333 0-63.36 7.594667-87.168a160 160 0 0 1 32.256-57.002667c16.512-18.773333 38.698667-32.085333 70.826667-51.328l4.266666-2.56 221.866667-133.12 4.565333-2.730667c33.92-20.352 57.344-34.432 82.986667-40.106666zM532.608 98.133333a96 96 0 0 0-41.216 0c-14.08 3.114667-28.074667 11.008-68.266667 35.157334l-221.866666 133.12c-13.738667 8.234667-24.149333 14.506667-32.341334 19.712l142.336 86.997333L652.8 164.437333l-51.882667-31.146666c-40.234667-24.106667-54.186667-32-68.309333-35.114667z m-160 312.490667L512 495.829333l343.04-209.664c-8.106667-5.162667-18.56-11.52-32.256-19.712l-108.074667-64.853333-342.058666 209.066667z m526.677333-76.501333l-355.285333 217.130666v370.944c11.733333-4.693333 27.093333-13.653333 56.917333-31.573333l221.866667-133.12c38.058667-22.826667 50.901333-30.933333 59.989333-41.301333a96 96 0 0 0 19.328-34.176c4.224-13.141333 4.565333-28.288 4.565334-72.704V414.634667c0-44.373333-0.341333-59.562667-4.565334-72.704a96.682667 96.682667 0 0 0-2.816-7.765334zM480 922.24v-370.944L124.757333 334.165333c-1.066667 2.56-2.048 5.12-2.858666 7.765334-4.224 13.141333-4.565333 28.288-4.565334 72.704v194.730666c0 44.373333 0.341333 59.562667 4.565334 72.704 4.010667 12.586667 10.624 24.234667 19.328 34.176 9.130667 10.368 21.930667 18.474667 59.989333 41.301334l221.866667 133.12c29.824 17.92 45.226667 26.88 56.917333 31.573333z" />
+            </svg>
+          </span>
+
+          <div>
+            <p class="text-2xl font-medium text-gray-900 units">0</p>
+
+            <p class="sr_only text-sm text-center text-[#825F87] font-bold">Unités en stock</p>
+          </div>
+        </article>
+        <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
+          <span class="rounded-full p-3 bg-[#f0e6f2] text-[#825F87]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="45" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2.5" width="14" height="8" rx="1" />
+              <circle cx="12" cy="6.5" r="1.75" />
+              <path d="M7.5 6.5h.01M16.5 6.5h.01" />
+              <rect x="2" y="15" width="3" height="6.5" rx="0.5" />
+              <path d="M5 17l3-1.5h6a1.5 1.5 0 0 1 0 3h-3" />
+              <path d="M14 15.5l4.2-1.7a1.4 1.4 0 0 1 1.5 2.3L14 20.5l-6 1-3-1" />
+            </svg>
+          </span>
+
+          <div>
+            <p class="text-2xl font-medium text-gray-900 valeur">0</p>
+
+            <p class="text-sm text-[#825F87] font-bold">Valeur du stock</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="inventaire" aria_labelledby="inv_title"
+      class="mt-6 m-1 md:m-3 bg-[#f5eff6] border-2 border-[#e4d6e7] rounded-lg p-1.5">
+      <h2 id="inv_title" class="mb-8 text-center text-3xl font-bold text-brand text-[#825F87]">Inventaire toolbar</h2>
+
+      <div class="filters_bar flex flex-col gap-x-2 ">
+        <div class="flex justify-center">
+          <label class="flex input h-12 w-full max-w-md rounded-full bg-white shadow-sm">
+            <svg class="size-5 shrink-0 text-brand mt-0.5 ml-1.5 mr-1" xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24" aria-hidden="true">
+              <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" fill="none" stroke="currentColor">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </g>
+            </svg>
+            <input id="plant_search" type="search" class="grow placeholder:text-zinc-400 "
+              placeholder="Rechercher une plante…" aria-label="Rechercher une plante" />
+          </label>
+        </div>
+        <div class="filter_and_sort_div flex mt-2 ">
+          <div class="flex flex-1 flex-col items-center">
+            <label for="filter" class="text-center"></label>
+            <select id="filter"
+              class="text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1 mr-1">
+              <option value="all">Toutes</option>
+              <option>Plante d'intérieur</option>
+              <option>Aromatique</option>
+              <option>Arbre fruitier</option>
+              <option>Succulente</option>
+              <option>Ornementale</option>
+            </select>
+          </div>
+          <div class="flex flex-1 flex-col items-center">
+            <label for="sort" class="text-center"></label>
+            <select id="sort"
+              class="text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1">
+              <option value="all">no tri</option>
+              <option value="name_asc">Nom (A_Z)</option>
+              <option value="name_desc">Nom (Z_A)</option>
+              <option value="price_asc">Prix croissant</option>
+              <option value="price_desc">Prix décroissant</option>
+              <option value="qty_asc">Stock croissant</option>
+              <option value="qty_desc">Stock décroissant</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mt-6 m-1 h-auto md:m-3 bg-[#f5eff6] border-2 border-[#e4d6e7] rounded-lg p-1.5">
+      <p id="status" aria_live="polite" class="mb-8 text-center text-xl font-bold text-brand text-[#825F87]">Inventaire
+      </p>
+      <div id="grid"
+        class="dataTarg grid max-h-200 sm:max-h-300 grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 scrollbar-none overflow-auto">
+        <!-- la place reserver aux cards -->
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+</body>
+
+</html>
