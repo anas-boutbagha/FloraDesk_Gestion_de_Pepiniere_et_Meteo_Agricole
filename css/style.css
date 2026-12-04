@@ -1,5 +1,8 @@
 @import "tailwindcss";
-@import "daisyui";
+@plugin "daisyui";
+
+
+
 .simple-link {
     font-size: medium;
 }

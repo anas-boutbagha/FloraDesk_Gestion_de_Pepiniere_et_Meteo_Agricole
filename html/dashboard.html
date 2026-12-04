@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FloraDesk_Gestion de pépinière</title>
+  <title>FloraDesk_Gestion de pepiniere</title>
   <link href="../css/TW_output.css" rel="stylesheet">
   <script type="module" src="../script/main.js"></script>
 </head>
@@ -69,23 +69,6 @@
       </li>
     </ul>
   </header>
-  <div aria_labelledby="form_title" class="p-1 ml-1 md:ml-36 lg:ml-136 border-2 border-[#2e2e2b] bg-[#2e2e2b] rounded-2xl absolute w-md h-auto top-36 self-center ">
-    <h2 id="form_title" class="text-center mb-0.5 font-bold text-[#825F87] text-[20px]">Adding a plant</h2>
-    <form action="">
-      <div class="flex gap-1 justify-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl">
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante nom :</legend>
-          <input type="text" class="input text-center" placeholder="Type here" />
-          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
-        </fieldset>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante scientifique nom :</legend>
-          <input type="text" class="input text-center" placeholder="Type here" />
-          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
-        </fieldset>
-      </div>
-    </form>
-  </div>
   <div class="nav hidden md:hidden bg-[#f5eff6] w-36 mt-1 border-2 border-[#2e2e2b] rounded-2xl ">
     <ul class="space-y-1 relative p-1.5">
       <li>
@@ -105,7 +88,7 @@
   </div>
   <main>
     <section class="kpis m-1 md:m-3 mt-4 bg-[#f5eff6] border-2 border-[#e4d6e7] rounded-lg" aria_labelledby="kpi_title">
-      <h2 id="kpi_title" class="sr_only mb-8 text-center text-3xl font-bold text-brand text-[#825F87]">Indicateurs clés:
+      <h2 id="kpi_title" class="sr_only mb-8 text-center text-3xl font-bold text-brand text-[#825F87]">Indicateurs cles:
       </h2>
       <div class="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-0 mt-2">
         <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
@@ -136,7 +119,7 @@
           <div>
             <p class="text-2xl font-medium text-gray-900 refer">0</p>
 
-            <p class="text-sm text-[#825F87] font-bold">Références</p>
+            <p class="text-sm text-[#825F87] font-bold">References</p>
           </div>
         </article>
         <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
@@ -183,7 +166,7 @@
           <div>
             <p class="text-2xl font-medium text-gray-900 units">0</p>
 
-            <p class="sr_only text-sm text-center text-[#825F87] font-bold">Unités en stock</p>
+            <p class="sr_only text-sm text-center text-[#825F87] font-bold">Unites en stock</p>
           </div>
         </article>
         <article class="flex items-center gap-4 md:gap-0 rounded-lg border-2 border-[#e4d6e7] bg-white p-6 m-2">
@@ -233,13 +216,24 @@
             <select id="filter"
               class="text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1 mr-1">
               <option value="all">Toutes</option>
-              <option>Plante d'intérieur</option>
+              <option>Plante d'interieur</option>
               <option>Aromatique</option>
               <option>Arbre fruitier</option>
               <option>Succulente</option>
               <option>Ornementale</option>
             </select>
           </div>
+          <button
+            class="mdfBtn pt-0.5 btn-icon flex size-8 cursor-pointer justify-center items-center pb-0.5 rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-black hover:bg-blue-500 hover:text-[#123B2C]"
+            type="button" aria-label="Edit" id="ajoutBtn" data-action="edit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24" fill="none">
+              <path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15" stroke="#1C274C" stroke-width="1.5"
+                stroke-linecap="round" />
+              <path
+                d="M22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C21.5093 4.43821 21.8356 5.80655 21.9449 8"
+                stroke="#1C274C" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
           <div class="flex flex-1 flex-col items-center">
             <label for="sort" class="text-center"></label>
             <select id="sort"
@@ -248,9 +242,9 @@
               <option value="name_asc">Nom (A_Z)</option>
               <option value="name_desc">Nom (Z_A)</option>
               <option value="price_asc">Prix croissant</option>
-              <option value="price_desc">Prix décroissant</option>
+              <option value="price_desc">Prix decroissant</option>
               <option value="qty_asc">Stock croissant</option>
-              <option value="qty_desc">Stock décroissant</option>
+              <option value="qty_desc">Stock decroissant</option>
             </select>
           </div>
         </div>
@@ -265,9 +259,139 @@
       </div>
     </section>
   </main>
-
   <footer></footer>
+  <dialog aria_labelledby="form_title" id="modalForm"
+    class="p-1 ml-1 md:ml-36 lg:ml-136 border-2 border-[#2e2e2b] bg-[#2e2e2b] rounded-2xl absolute w-md h-auto top-36 self-center ">
+    <h2 id="formTitle" class="text-center mb-0.5 font-bold text-[#825F87] text-[20px]">Adding a plant</h2>
+    <form class="dataForm">
+      <div class="flex gap-1 justify-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl mt-1">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante nom :</legend>
+          <input type="text" name="name" class="input nameInput text-center" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">plante scientifique nom :</legend>
+          <input type="text" name="scientificName" class="input scientificNameInput text-center"
+            placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+      </div>
+      <div class="grid grid-cols-3 gap-0.5 items-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl mt-1">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="17px"
+              height="17px" viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1">
 
+              <defs>
+
+                <style>
+                  .cls-1 {
+                    fill: none;
+                  }
+
+                  .cls-2 {
+                    clip-path: url(#clip-path);
+                  }
+                </style>
+
+                <clipPath id="clip-path">
+
+                  <rect class="cls-1" x="0.13" width="24" height="24" />
+
+                </clipPath>
+
+              </defs>
+
+              <title>plant</title>
+
+              <g class="cls-2">
+
+                <path
+                  d="M10.89,12a1,1,0,0,1-.75-.34,1,1,0,0,1-.24-.78c.41-3.27,2.93-9.44,9.56-9.44a1,1,0,0,1,1,.87,9.42,9.42,0,0,1-2,6.84C16.75,11.05,14.22,12,10.89,12Zm7.6-8.51C14.23,4,12.66,7.94,12.13,10a7,7,0,0,0,4.79-2.12A7,7,0,0,0,18.49,3.5Z" />
+
+                <path
+                  d="M10.89,12h-.12c-2.51-.32-7.26-2.26-7.26-7.38a1,1,0,0,1,.88-1A7.26,7.26,0,0,1,9.68,5.2,7.33,7.33,0,0,1,11.89,11a1,1,0,0,1-1,1ZM5.6,5.61c.48,2.57,2.76,3.67,4.21,4.12a4.72,4.72,0,0,0-1.44-3A4.81,4.81,0,0,0,5.6,5.61Z" />
+
+                <path d="M10.89,16.18a1,1,0,0,1-1-1V11a1,1,0,1,1,2,0v4.17A1,1,0,0,1,10.89,16.18Z" />
+
+                <path
+                  d="M13.55,22.55H8.63a4,4,0,0,1-4-4V15.18a1,1,0,0,1,1-1H16.55a1,1,0,0,1,1,1v3.37A4,4,0,0,1,13.55,22.55ZM6.63,16.18v2.37a2,2,0,0,0,2,2h4.92a2,2,0,0,0,2-2V16.18Z" />
+
+              </g>
+
+            </svg>category
+          </legend>
+          <input type="text" name="category" class="input  text-center categoryInput" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]"><svg xmlns="http://www.w3.org/2000/svg"
+              width="17px" height="17px" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5001M17.6859 17.69L18.5 18.5001M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"
+                stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>exposition</legend>
+          <input type="text" name="exposition" class="input text-center expositionInput" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px]"><svg xmlns="http://www.w3.org/2000/svg"
+              width="17px" height="17px" viewBox="0 0 24 24" fill="none">
+              <g id="Environment / Water_Drop">
+                <path id="Vector"
+                  d="M16.0001 13.3848C16.0001 14.6088 15.526 15.7828 14.6821 16.6483C14.203 17.1397 13.6269 17.5091 13 17.7364M19 13.6923C19 7.11538 12 2 12 2C12 2 5 7.11538 5 13.6923C5 15.6304 5.7375 17.4893 7.05025 18.8598C8.36301 20.2302 10.1436 20.9994 12.0001 20.9994C13.8566 20.9994 15.637 20.2298 16.9497 18.8594C18.2625 17.4889 19 15.6304 19 13.6923Z"
+                  stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>watering</legend>
+          <input type="text" name="watering" class="input wateringInput text-center" placeholder="Type here" />
+          <p class="label ml-5 text-[#825F87] ">obligatoire</p>
+        </fieldset>
+      </div>
+      <div class="grid grid-cols-2 items-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl mt-1">
+        <fieldset class="justify-center self-center ml-9">
+          <legend class="fieldset-legend text-[#2e2e2b] text-[14px] font-bold"><svg xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" height="17px" width="17px" version="1.1"
+              id="Capa_1" viewBox="0 0 297 297" xml:space="preserve">
+              <path
+                d="M287.116,24.461H9.884C4.426,24.461,0,28.886,0,34.344v81.54c0,5.459,4.426,9.884,9.884,9.884h6.425v136.888  c0,5.459,4.425,9.884,9.884,9.884h244.615c5.459,0,9.884-4.425,9.884-9.884V125.768h6.425c5.458,0,9.884-4.425,9.884-9.884v-81.54  C297,28.886,292.574,24.461,287.116,24.461z M99.317,104.336l29.488,8.014l24.241,85.936l-50.439,14.317l-24.239-85.918  L99.317,104.336z M277.232,106H147.552l-1.24-4.403c-0.943-3.342-3.57-5.944-6.922-6.854l-35.226-9.573l-11.549-40.94h184.617V106z   M19.768,44.229h52.31l13.068,46.322L70.664,106H19.768V44.229z M260.925,252.771H36.075V125.768h21.561  c0.057,0.306,0.108,0.611,0.194,0.913l28.443,100.818c0.712,2.524,2.399,4.663,4.69,5.943c1.487,0.831,3.148,1.256,4.822,1.256  c0.904,0,1.813-0.124,2.697-0.376l69.454-19.715c5.245-1.49,8.294-6.944,6.814-12.191l-21.622-76.648h107.796V252.771z" />
+            </svg> Quantitee : </legend>
+          <input type="number" name="quantity" class="input quantityInput validator w-24 font-bold text-lg rounded-2xl"
+            min="0" placeholder="0" />
+          <span class="text-[#825F87] font-bold">Unit</span>
+          <p class="validator-hint">Must be between be 1 to 10</p>
+        </fieldset>
+        <fieldset class="justify-center self-center ml-8">
+          <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px] font-bold"> <svg
+              xmlns="http://www.w3.org/2000/svg" fill="#000000" width="17px" height="17px" viewBox="-2 0 19 19"
+              class="cf-icon-svg">
+              <path
+                d="m13.842 11.52-4.389 4.388a1.112 1.112 0 0 1-1.567 0l-6.28-6.28a3.027 3.027 0 0 1-.771-1.892l.043-3.681A1.141 1.141 0 0 1 2 2.935L5.67 2.9a3.04 3.04 0 0 1 1.892.773l6.28 6.28a1.112 1.112 0 0 1 0 1.567zM3.826 5.133a.792.792 0 1 0-.792.792.792.792 0 0 0 .792-.792zm6.594 7.348a.554.554 0 0 0 0-.784l-.401-.401a2.53 2.53 0 0 0 .35-.83 1.565 1.565 0 0 0-.397-1.503 1.59 1.59 0 0 0-1.017-.46 2.14 2.14 0 0 0-.75.085h-.002a2.444 2.444 0 0 0-.59.277H7.61a2.677 2.677 0 0 0-.438.357 2.043 2.043 0 0 1-.259.22 1.29 1.29 0 0 1-.329.17h-.002a.835.835 0 0 1-.338.038h-.002a.53.53 0 0 1-.314-.136.539.539 0 0 1-.106-.534 1.54 1.54 0 0 1 .41-.71 1.632 1.632 0 0 1 .23-.165l.03-.019a1.783 1.783 0 0 1 .322-.155.942.942 0 0 1 .325-.06.554.554 0 0 0 0-1.108h-.001a2.058 2.058 0 0 0-.717.132 2.846 2.846 0 0 0-.529.26l-.01.006-.398-.4a.554.554 0 1 0-.784.785l.388.387a2.513 2.513 0 0 0-.347.803 1.644 1.644 0 0 0 .404 1.561 1.622 1.622 0 0 0 .983.456 1.922 1.922 0 0 0 .805-.089 2.372 2.372 0 0 0 .624-.319 3.142 3.142 0 0 0 .398-.339 1.569 1.569 0 0 1 .256-.208 1.381 1.381 0 0 1 .32-.151 1.023 1.023 0 0 1 .348-.038.485.485 0 0 1 .308.139c.05.049.165.165.097.488a1.558 1.558 0 0 1-.413.729 2.476 2.476 0 0 1-.28.219 1.727 1.727 0 0 1-.306.157.687.687 0 0 1-.32.042.554.554 0 1 0-.08 1.106c.052.004.103.005.152.005a1.723 1.723 0 0 0 .685-.134 2.678 2.678 0 0 0 .507-.27l.01-.007.397.398a.555.555 0 0 0 .783 0z" />
+            </svg>Price : </legend>
+          <input type="number" name="price" class="input priceInput validator w-24 font-bold text-lg rounded-2xl"
+            min="0" placeholder="0" />
+          <span class="text-[#825F87] font-bold">MAD</span>
+          <p class="validator-hint">Must be between be 1 to 10</p>
+        </fieldset>
+      </div>
+      <div class="flex flex-col items-center border-2 border-[#825F87] bg-[#f5eff6] rounded-2xl mt-1 pb-2">
+        <legend class="fieldset-legend ml-4 text-[#2e2e2b] text-[14px] text-center"> plante image url :</legend>
+        <label class="input validator">
+          <svg class="h-4.5 opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </g>
+          </svg>
+          <input type="url" name="image" class="imageInput" placeholder="https://image.jpg" value="https://image.jpg" />
+          <p class="label ml-5 text-[#825F87] ">optionnel</p>
+        </label>
+      </div>
+      <div class="flex justify-center">
+        <button type="submit" class=" bg-[#f5eff6] rounded-lg text-[#825F87] mt-1 mb-1 w-14 h-7">Done</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 
 </html>

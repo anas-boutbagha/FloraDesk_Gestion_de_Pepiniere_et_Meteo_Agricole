@@ -5,6 +5,7 @@ const api = axios.create({
   headers: { "Content-Type": "application/json" },
   timeout: 10000,
 });
+
 export async function dataRetreaving() {
     try {
         const data = await api.get("/plants")
@@ -13,4 +14,23 @@ export async function dataRetreaving() {
     } catch (error) {
         console.error(error)
     }
+}
+
+export async function dataPlantAjout(formdata) {
+  try {
+    const data = await api.post("/plants", formdata);
+    return data.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
+export async function dataPlantDel(id) {
+  try {
+    const data = await api.delete(`/plants/${id}`);
+    return data.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
 }

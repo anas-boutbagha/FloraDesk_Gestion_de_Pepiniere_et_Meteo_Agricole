@@ -15,8 +15,6 @@ export function calculeFamily(data_array) {
         for (let j = 0; j < arr.length; j++) {
             if (charARR[i] == arr[j]) {
                 verif++
-                console.log(charARR[i]);
-                console.log(arr[j]); 
             }
         }
         if (verif == 0) {
