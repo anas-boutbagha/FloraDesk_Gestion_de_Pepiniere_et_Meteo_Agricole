@@ -53,21 +53,34 @@
         </div>
       </div>
     </div>
-    <ul class="hidden space-y-1 relative p-1.5 md:flex">
-      <li>
-        <a href="http://127.0.0.1:5500/html/dashboard.html"
-          class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
-          Dashboard
-        </a>
-      </li>
+    <div class="flex">
+      <ul class="hidden space-y-1 relative p-1.5 md:flex">
+        <li>
+          <a href="http://127.0.0.1:5500/html/dashboard.html"
+            class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
+            Dashboard
+          </a>
+        </li>
 
-      <li>
-        <a href="http://127.0.0.1:5500/html/meteo.html"
-          class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
-          Meteo
-        </a>
-      </li>
-    </ul>
+        <li>
+          <a href="http://127.0.0.1:5500/html/meteo.html"
+            class="block rounded-lg px-4 py-2 text-sm font-medium text-[#825F87] hover:bg-[#2e2e2b] hover:text-[#d5b00b] ">
+            Meteo
+          </a>
+        </li>
+      </ul>
+      <button
+        class="mdfBtn pt-0.5 btn-icon flex size-8 cursor-pointer justify-center items-center pb-0.5 bg-[#2e2e2b] text-sm text-[#626A67] transition hover:bg-[#2e2e2b] "
+        type="button" aria-label="Edit" id="ajoutBtn" data-action="edit">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24" fill="none">
+          <path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15" stroke="#825F87" stroke-width="2.5"
+            stroke-linecap="round" />
+          <path
+            d="M22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C21.5093 4.43821 21.8356 5.80655 21.9449 8"
+            stroke="#825F87" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
   </header>
   <div class="nav hidden md:hidden bg-[#f5eff6] w-36 mt-1 border-2 border-[#2e2e2b] rounded-2xl ">
     <ul class="space-y-1 relative p-1.5">
@@ -215,7 +228,7 @@
             <label for="filter" class="text-center"></label>
             <select id="filter"
               class="text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1 mr-1">
-              <option value="all">Toutes</option>
+              <option value="all">all categories</option>
               <option>Plante d'interieur</option>
               <option>Aromatique</option>
               <option>Arbre fruitier</option>
@@ -223,17 +236,6 @@
               <option>Ornementale</option>
             </select>
           </div>
-          <button
-            class="mdfBtn pt-0.5 btn-icon flex size-8 cursor-pointer justify-center items-center pb-0.5 rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-black hover:bg-blue-500 hover:text-[#123B2C]"
-            type="button" aria-label="Edit" id="ajoutBtn" data-action="edit">
-            <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24" fill="none">
-              <path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15" stroke="#1C274C" stroke-width="1.5"
-                stroke-linecap="round" />
-              <path
-                d="M22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C21.5093 4.43821 21.8356 5.80655 21.9449 8"
-                stroke="#1C274C" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-          </button>
           <div class="flex flex-1 flex-col items-center">
             <label for="sort" class="text-center"></label>
             <select id="sort"
@@ -322,7 +324,15 @@
 
             </svg>category
           </legend>
-          <input type="text" name="category" class="input  text-center categoryInput" placeholder="Type here" />
+          <select id="category_select" name="category"
+            class="categoryInput text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1">
+            <option value="all" selected disabled>category</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Ornementale">Ornementale</option>
+          </select>
           <p class="label ml-5 text-[#825F87] ">obligatoire</p>
         </fieldset>
         <fieldset class="fieldset">
@@ -332,7 +342,13 @@
                 d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5001M17.6859 17.69L18.5 18.5001M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"
                 stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>exposition</legend>
-          <input type="text" name="exposition" class="input text-center expositionInput" placeholder="Type here" />
+          <select id="exposition_select" name="exposition"
+            class="expositionInput text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1">
+            <option value="all" selected disabled>exposition</option>
+            <option value="Plein soleil">Plein soleil</option>
+            <option value="Mi-ombre">Mi-ombre</option>
+            <option value="Ombre">Ombre</option>
+          </select>
           <p class="label ml-5 text-[#825F87] ">obligatoire</p>
         </fieldset>
         <fieldset class="fieldset">
@@ -344,7 +360,13 @@
                   stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </g>
             </svg>watering</legend>
-          <input type="text" name="watering" class="input wateringInput text-center" placeholder="Type here" />
+          <select id="watering_select" name="watering"
+            class="wateringInput text-center max-w-34 md:max-w-44 select h-9 w-full rounded-full bg-white shadow-sm mt-1">
+            <option value="all" selected disabled>watering</option>
+            <option value="Faible">Faible</option>
+            <option value="Modéré">Modéré</option>
+            <option value="Fréquent">Fréquent</option>
+          </select>
           <p class="label ml-5 text-[#825F87] ">obligatoire</p>
         </fieldset>
       </div>

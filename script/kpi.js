@@ -29,7 +29,7 @@ export function calculeUnits(data_array) {
     let cnt = 0
     for (let i = 0; i < data_array.length; i++) {
         let unitPerPlant = data_array[i].quantity
-        cnt += unitPerPlant
+        cnt += Number(unitPerPlant)
         
     }
     return cnt
@@ -39,7 +39,7 @@ export function calculeValleur(data_array) {
     for (let i = 0; i < data_array.length; i++) {
         let unitPerPlant = data_array[i].quantity
         let pricePerPlant = data_array[i].price
-        cnt += pricePerPlant * unitPerPlant
+        cnt += Number(pricePerPlant) * Number(unitPerPlant)
         
     }
     return cnt
